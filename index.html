@@ -3,8 +3,8 @@
   <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Sammle gesehene Kfz-Kennzeichen, entdecke Herkunftsorte und schalte Errungenschaften frei.">
-    <title>Kfz-Kennzeichenspiel – Sichtungen sammeln</title>
+    <meta name="description" content="Sammle deutsche Kfz-Kürzel im digitalen Atlas, entdecke Herkunftsorte und schalte Level sowie Errungenschaften frei.">
+    <title>Kfz-Kennzeichenspiel – Kürzel sammeln</title>
     <link rel="stylesheet" href="./styles.css">
     <script type="module" src="./src/app.js"></script>
   </head>
@@ -17,94 +17,95 @@
       <nav class="main-nav" aria-label="Hauptnavigation">
         <a href="#sichten">Sichtung</a>
         <a href="#sammlung">Sammlung</a>
-        <a href="#errungenschaften">Errungenschaften</a>
-        <a href="#wissen">Wissen</a>
+        <a href="#errungenschaften">Level</a>
+        <a href="#wissen">Kürzel-Atlas</a>
       </nav>
     </header>
 
     <main id="top">
       <section class="hero">
         <div class="hero__content">
-          <p class="eyebrow">Dein digitales Sammleralbum</p>
-          <h1>Jedes Kennzeichen<br><span>erzählt eine Geschichte.</span></h1>
-          <p class="hero__lead">Halte fest, was du unterwegs siehst. Sammle Kürzel, entdecke Orte und werde Schritt für Schritt zum Kennzeichenprofi.</p>
+          <p class="eyebrow">Das digitale Kürzel-Sammelspiel</p>
+          <h1>Sammle alle Kürzel.<br><span>Entdecke Deutschland.</span></h1>
+          <p class="hero__lead">Gib nur das Kürzel ein, entdecke seinen Herkunftsort und vervollständige deinen persönlichen Atlas – von A bis Z und darüber hinaus.</p>
           <div class="hero__actions">
-            <a class="button button--primary" href="#sichten">Erste Sichtung erfassen</a>
-            <a class="button button--secondary" href="#sammlung">Sammlung ansehen</a>
+            <a class="button button--primary" href="#sichten">Kürzel erfassen</a>
+            <a class="button button--secondary" href="#wissen">Atlas entdecken</a>
           </div>
         </div>
         <div class="hero__visual" aria-hidden="true">
           <div class="plate-demo">
             <span class="plate-demo__country">D</span>
-            <strong>M AB 1234</strong>
+            <strong>M</strong>
           </div>
-          <div class="hero__sticker">Gesammelt.<br>Entdeckt.<br>Gespielt.</div>
+          <div class="hero__sticker">791 Kürzel.<br>Ein Atlas.<br>Dein Spiel.</div>
         </div>
       </section>
 
       <section class="stats" aria-label="Deine Spielstatistik">
+        <article class="stat-card stat-card--accent">
+          <span class="stat-card__label">Dein Level</span>
+          <strong id="stat-level" class="stat-card__title">Neugieriger Beobachter</strong>
+          <span class="stat-card__hint">Wird mit entdeckten Kürzeln höher</span>
+        </article>
+        <article class="stat-card">
+          <span class="stat-card__label">Kürzel entdeckt</span>
+          <strong id="stat-prefixes">0 / 791</strong>
+          <span class="stat-card__hint">Dein Atlas-Fortschritt</span>
+        </article>
         <article class="stat-card">
           <span class="stat-card__label">Sichtungen</span>
           <strong id="stat-entries">0</strong>
           <span class="stat-card__hint">Einträge insgesamt</span>
         </article>
         <article class="stat-card">
-          <span class="stat-card__label">Kennzeichen</span>
-          <strong id="stat-unique">0</strong>
-          <span class="stat-card__hint">Unterschiedliche Kürzel</span>
-        </article>
-        <article class="stat-card">
-          <span class="stat-card__label">Orte</span>
-          <strong id="stat-locations">0</strong>
-          <span class="stat-card__hint">Verschiedene Fundorte</span>
-        </article>
-        <article class="stat-card stat-card--accent">
-          <span class="stat-card__label">Nächster Meilenstein</span>
-          <strong id="next-milestone-label" class="stat-card__title">Neugieriger Beobachter</strong>
-          <span class="stat-card__hint">Dein nächstes Level</span>
+          <span class="stat-card__label">Sammlung</span>
+          <strong id="stat-progress">0 %</strong>
+          <span class="stat-card__hint">Von allen Kürzeln entdeckt</span>
         </article>
       </section>
 
       <section id="sichten" class="section">
         <div class="section__heading">
           <p class="eyebrow">Neu entdeckt</p>
-          <h2>Sichtung erfassen</h2>
-          <p>Ein Kennzeichen, ein Ort, eine kleine Geschichte für dein Album.</p>
+          <h2>Kürzel erfassen</h2>
+          <p>Nur das Kürzel eingeben – der Rest wird für dein Spiel automatisch zugeordnet.</p>
         </div>
         <div class="form-layout">
           <form id="sighting-form" class="card form-card">
             <div class="form-grid">
               <div class="field field--full">
-                <label for="plate">Kennzeichen</label>
-                <input id="plate" name="plate" type="text" placeholder="M AB 1234" autocomplete="off" spellcheck="false" required>
-                <small>Leerzeichen und Bindestriche sind okay.</small>
+                <label for="prefix">Kürzel</label>
+                <input id="prefix" name="prefix" type="text" list="prefix-suggestions" placeholder="z. B. M oder HH" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="3" required>
+                <datalist id="prefix-suggestions"></datalist>
+                <small id="prefix-hint" class="field-hint" aria-live="polite">Gib ein Kürzel ein, zum Beispiel M oder HH.</small>
               </div>
               <div class="field">
-                <label for="location">Ort der Sichtung</label>
-                <input id="location" name="location" type="text" list="location-suggestions" placeholder="z. B. München" autocomplete="off" required>
+                <label for="location">Fundort <span class="label-optional">optional</span></label>
+                <input id="location" name="location" type="text" list="location-suggestions" placeholder="z. B. München" autocomplete="off">
                 <datalist id="location-suggestions"></datalist>
               </div>
               <div class="field">
-                <label for="date">Datum</label>
-                <input id="date" name="date" type="date" required>
+                <label for="date">Datum <span class="label-optional">optional</span></label>
+                <input id="date" name="date" type="date">
               </div>
               <div class="field field--full">
                 <label for="note">Notiz <span class="label-optional">optional</span></label>
                 <textarea id="note" name="note" rows="3" placeholder="Was ist dir aufgefallen?"></textarea>
               </div>
             </div>
-            <button class="button button--primary form-card__submit" type="submit">Sichtung speichern</button>
+            <button class="button button--primary form-card__submit" type="submit">Kürzel entdecken</button>
             <p id="form-status" class="form-status" role="status" aria-live="polite"></p>
           </form>
           <aside class="card how-card">
             <p class="eyebrow">So funktioniert’s</p>
-            <h3>Dein Album in drei Schritten</h3>
+            <h3>Dein Atlas in drei Schritten</h3>
             <ol class="steps">
-              <li><span>1</span><div><strong>Beobachten</strong><p>Halte das Kennzeichen und den Ort deiner Sichtung fest.</p></div></li>
-              <li><span>2</span><div><strong>Einordnen</strong><p>Wir zeigen dir das Kürzel und passende Infos zum Ort.</p></div></li>
-              <li><span>3</span><div><strong>Sammeln</strong><p>Errungenschaften und Meilensteine motivieren zum Weiterso.</p></div></li>
+              <li><span>1</span><div><strong>Kürzel eingeben</strong><p>Zum Beispiel M, HH oder B – ganz ohne Nummernschild.</p></div></li>
+              <li><span>2</span><div><strong>Ort entdecken</strong><p>Der Atlas zeigt dir Stadt oder Kreis und das Bundesland.</p></div></li>
+              <li><span>3</span><div><strong>Sammlung vervollständigen</strong><p>Level und Errungenschaften motivieren zum Weiterso.</p></div></li>
             </ol>
-            <div class="tip"><strong>Guter Tipp</strong><p>Auch bekannte Kennzeichen lohnen sich: Du sammelst Sichtungen und unterschiedliche Kürzel.</p></div>
+            <div class="tip"><strong>Spielziel</strong><p>Entdecke alle 791 Buchstaben-Kürzel, auch historische und auslaufende.</p></div>
           </aside>
         </div>
       </section>
@@ -124,20 +125,20 @@
       <section id="errungenschaften" class="section">
         <div class="section__heading">
           <p class="eyebrow">Dranbleiben lohnt sich</p>
-          <h2>Errungenschaften &amp; Meilensteine</h2>
-          <p>Jede Sichtung bringt dich deinem nächsten Level näher.</p>
+          <h2>Level &amp; Errungenschaften</h2>
+          <p>Jedes neu entdeckte Kürzel bringt dich deinem nächsten Level näher.</p>
         </div>
         <article class="milestone-card">
           <div class="milestone-card__heading">
             <span class="milestone-card__label">Aktuelles Level</span>
             <h3 id="milestone-title">Neugieriger Beobachter</h3>
-            <p id="milestone-description">Du hast den ersten Schritt gemacht. Jede weitere Sichtung bringt dich weiter.</p>
+            <p id="milestone-description">Du hast den ersten Schritt gemacht. Entdecke dein erstes Kürzel.</p>
           </div>
           <div class="milestone-card__progress">
             <div class="progress-track progress-track--large" aria-label="Fortschritt zum nächsten Meilenstein">
               <span id="milestone-progress" style="width: 0%"></span>
             </div>
-            <p id="milestone-progress-text">0 von 5 Sichtungen für „Kennzeichen-Sammler“</p>
+            <p id="milestone-progress-text">0 von 5 Kürzeln für „Kennzeichen-Sammler“</p>
           </div>
         </article>
         <div id="achievement-grid" class="achievement-grid"></div>
@@ -146,22 +147,37 @@
       <section id="wissen" class="section section--muted">
         <div class="section__heading section__heading--row">
           <div>
-            <p class="eyebrow">Kleines Orts-Wissen</p>
-            <h2>Kennzeichen &amp; ihre Herkunft</h2>
-            <p>Entdecke typische Kürzel und was sie über ihre Heimat verraten.</p>
+            <p class="eyebrow">Dein Sammelatlas</p>
+            <h2>Alle Kürzel &amp; ihre Herkunft</h2>
+            <p>Durchsuche den vollständigen Atlas und sieh auf einen Blick, was schon entdeckt ist.</p>
           </div>
         </div>
-        <div class="field search-field">
-          <label for="location-search">Ort oder Kürzel suchen</label>
-          <input id="location-search" type="search" placeholder="z. B. München oder M">
+        <div class="atlas-filters">
+          <div class="field search-field">
+            <label for="location-search">Kürzel, Ort oder Herkunft suchen</label>
+            <input id="location-search" type="search" placeholder="z. B. München oder M">
+          </div>
+          <div class="field">
+            <label for="state-filter">Bundesland</label>
+            <select id="state-filter"></select>
+          </div>
+          <div class="field">
+            <label for="collection-filter">Sammlungsstatus</label>
+            <select id="collection-filter">
+              <option value="all">Alle Kürzel</option>
+              <option value="open">Noch offen</option>
+              <option value="discovered">Entdeckt</option>
+            </select>
+          </div>
         </div>
+        <p id="atlas-count" class="atlas-count" role="status"></p>
         <div id="location-grid" class="location-grid"></div>
       </section>
     </main>
 
     <footer class="site-footer">
       <p><strong>Kfz-Kennzeichenspiel</strong> · Unterwegs entdecken, zu Hause sammeln.</p>
-      <p>Deine Einträge bleiben lokal in diesem Browser gespeichert.</p>
+      <p>Deine Einträge bleiben lokal in diesem Browser gespeichert. Datenbasis: <a href="https://github.com/Nyar-cloud/KennzeichenDex-Data" target="_blank" rel="noreferrer">KennzeichenDex</a> / Wikipedia, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noreferrer">CC BY-SA 4.0</a>.</p>
     </footer>
   </body>
 </html>
