@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Sammle gesehene Kfz-Kennzeichen, entdecke Herkunftsorte und schalte Errungenschaften frei.">
+    <title>Kfz-Kennzeichenspiel – Sichtungen sammeln</title>
+    <link rel="stylesheet" href="./styles.css">
+    <script type="module" src="./src/app.js"></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="#top" aria-label="Kfz-Kennzeichenspiel – zum Seitenanfang">
+        <span class="brand__mark" aria-hidden="true">K</span>
+        <span>Kfz-Kennzeichenspiel</span>
+      </a>
+      <nav class="main-nav" aria-label="Hauptnavigation">
+        <a href="#sichten">Sichtung</a>
+        <a href="#sammlung">Sammlung</a>
+        <a href="#errungenschaften">Errungenschaften</a>
+        <a href="#wissen">Wissen</a>
+      </nav>
+    </header>
+
+    <main id="top">
+      <section class="hero">
+        <div class="hero__content">
+          <p class="eyebrow">Dein digitales Sammleralbum</p>
+          <h1>Jedes Kennzeichen<br><span>erzählt eine Geschichte.</span></h1>
+          <p class="hero__lead">Halte fest, was du unterwegs siehst. Sammle Kürzel, entdecke Orte und werde Schritt für Schritt zum Kennzeichenprofi.</p>
+          <div class="hero__actions">
+            <a class="button button--primary" href="#sichten">Erste Sichtung erfassen</a>
+            <a class="button button--secondary" href="#sammlung">Sammlung ansehen</a>
+          </div>
+        </div>
+        <div class="hero__visual" aria-hidden="true">
+          <div class="plate-demo">
+            <span class="plate-demo__country">D</span>
+            <strong>M AB 1234</strong>
+          </div>
+          <div class="hero__sticker">Gesammelt.<br>Entdeckt.<br>Gespielt.</div>
+        </div>
+      </section>
+
+      <section class="stats" aria-label="Deine Spielstatistik">
+        <article class="stat-card">
+          <span class="stat-card__label">Sichtungen</span>
+          <strong id="stat-entries">0</strong>
+          <span class="stat-card__hint">Einträge insgesamt</span>
+        </article>
+        <article class="stat-card">
+          <span class="stat-card__label">Kennzeichen</span>
+          <strong id="stat-unique">0</strong>
+          <span class="stat-card__hint">Unterschiedliche Kürzel</span>
+        </article>
+        <article class="stat-card">
+          <span class="stat-card__label">Orte</span>
+          <strong id="stat-locations">0</strong>
+          <span class="stat-card__hint">Verschiedene Fundorte</span>
+        </article>
+        <article class="stat-card stat-card--accent">
+          <span class="stat-card__label">Nächster Meilenstein</span>
+          <strong id="next-milestone-label" class="stat-card__title">Neugieriger Beobachter</strong>
+          <span class="stat-card__hint">Dein nächstes Level</span>
+        </article>
+      </section>
+
+      <section id="sichten" class="section">
+        <div class="section__heading">
+          <p class="eyebrow">Neu entdeckt</p>
+          <h2>Sichtung erfassen</h2>
+          <p>Ein Kennzeichen, ein Ort, eine kleine Geschichte für dein Album.</p>
+        </div>
+        <div class="form-layout">
+          <form id="sighting-form" class="card form-card">
+            <div class="form-grid">
+              <div class="field field--full">
+                <label for="plate">Kennzeichen</label>
+                <input id="plate" name="plate" type="text" placeholder="M AB 1234" autocomplete="off" spellcheck="false" required>
+                <small>Leerzeichen und Bindestriche sind okay.</small>
+              </div>
+              <div class="field">
+                <label for="location">Ort der Sichtung</label>
+                <input id="location" name="location" type="text" list="location-suggestions" placeholder="z. B. München" autocomplete="off" required>
+                <datalist id="location-suggestions"></datalist>
+              </div>
+              <div class="field">
+                <label for="date">Datum</label>
+                <input id="date" name="date" type="date" required>
+              </div>
+              <div class="field field--full">
+                <label for="note">Notiz <span class="label-optional">optional</span></label>
+                <textarea id="note" name="note" rows="3" placeholder="Was ist dir aufgefallen?"></textarea>
+              </div>
+            </div>
+            <button class="button button--primary form-card__submit" type="submit">Sichtung speichern</button>
+            <p id="form-status" class="form-status" role="status" aria-live="polite"></p>
+          </form>
+          <aside class="card how-card">
+            <p class="eyebrow">So funktioniert’s</p>
+            <h3>Dein Album in drei Schritten</h3>
+            <ol class="steps">
+              <li><span>1</span><div><strong>Beobachten</strong><p>Halte das Kennzeichen und den Ort deiner Sichtung fest.</p></div></li>
+              <li><span>2</span><div><strong>Einordnen</strong><p>Wir zeigen dir das Kürzel und passende Infos zum Ort.</p></div></li>
+              <li><span>3</span><div><strong>Sammeln</strong><p>Errungenschaften und Meilensteine motivieren zum Weiterso.</p></div></li>
+            </ol>
+            <div class="tip"><strong>Guter Tipp</strong><p>Auch bekannte Kennzeichen lohnen sich: Du sammelst Sichtungen und unterschiedliche Kürzel.</p></div>
+          </aside>
+        </div>
+      </section>
+
+      <section id="sammlung" class="section section--muted">
+        <div class="section__heading section__heading--row">
+          <div>
+            <p class="eyebrow">Dein Album</p>
+            <h2>Deine Sammlung</h2>
+            <p id="collection-count">0 Sichtungen</p>
+          </div>
+          <a class="text-link" href="#sichten">+ Neue Sichtung</a>
+        </div>
+        <div id="collection-list" class="collection-grid"></div>
+      </section>
+
+      <section id="errungenschaften" class="section">
+        <div class="section__heading">
+          <p class="eyebrow">Dranbleiben lohnt sich</p>
+          <h2>Errungenschaften &amp; Meilensteine</h2>
+          <p>Jede Sichtung bringt dich deinem nächsten Level näher.</p>
+        </div>
+        <article class="milestone-card">
+          <div class="milestone-card__heading">
+            <span class="milestone-card__label">Aktuelles Level</span>
+            <h3 id="milestone-title">Neugieriger Beobachter</h3>
+            <p id="milestone-description">Du hast den ersten Schritt gemacht. Jede weitere Sichtung bringt dich weiter.</p>
+          </div>
+          <div class="milestone-card__progress">
+            <div class="progress-track progress-track--large" aria-label="Fortschritt zum nächsten Meilenstein">
+              <span id="milestone-progress" style="width: 0%"></span>
+            </div>
+            <p id="milestone-progress-text">0 von 5 Sichtungen für „Kennzeichen-Sammler“</p>
+          </div>
+        </article>
+        <div id="achievement-grid" class="achievement-grid"></div>
+      </section>
+
+      <section id="wissen" class="section section--muted">
+        <div class="section__heading section__heading--row">
+          <div>
+            <p class="eyebrow">Kleines Orts-Wissen</p>
+            <h2>Kennzeichen &amp; ihre Herkunft</h2>
+            <p>Entdecke typische Kürzel und was sie über ihre Heimat verraten.</p>
+          </div>
+        </div>
+        <div class="field search-field">
+          <label for="location-search">Ort oder Kürzel suchen</label>
+          <input id="location-search" type="search" placeholder="z. B. München oder M">
+        </div>
+        <div id="location-grid" class="location-grid"></div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p><strong>Kfz-Kennzeichenspiel</strong> · Unterwegs entdecken, zu Hause sammeln.</p>
+      <p>Deine Einträge bleiben lokal in diesem Browser gespeichert.</p>
+    </footer>
+  </body>
+</html>
