@@ -1,6 +1,6 @@
-# Kfz-Kennzeichenspiel
+# Kürzel Quest
 
-Sammle deutsche Kfz-Kürzel in einem digitalen Atlas, entdecke ihre Herkunftsorte und schalte Level sowie Errungenschaften frei.
+Jage deutsche Kfz-Kürzel in einem digitalen Atlas, sammle XP und schalte Level sowie Errungenschaften frei.
 
 Die Anwendung ist eine abhängigkeitsfreie Web-App mit HTML, CSS und JavaScript. Für eine Sichtung wird nur das Kürzel eingegeben, zum Beispiel `M`, `HH` oder `B`. Die Sammlung wird lokal im Browser über `localStorage` gespeichert; ein Konto oder eine Cloud ist nicht nötig. Bestehende Einträge mit vollständigen Kennzeichen werden weiterhin unterstützt.
 
@@ -8,6 +8,8 @@ Die Anwendung ist eine abhängigkeitsfreie Web-App mit HTML, CSS und JavaScript.
 
 - 791 Buchstaben-Kürzel im lokalen Atlas, inklusive aktueller, historischer und auslaufender Kürzel
 - Kürzel-Eingabe mit Autovervollständigung und automatischer Herkunftszuordnung
+- Spiel-HUD mit Level, XP-Leiste, Quests und Belohnungsmeldungen
+- Zufallsziel für spontane Kürzel-Missionen
 - Sammlungsfortschritt mit Level, Meilensteinen und Errungenschaften
 - Durchsuchbarer Atlas mit Filtern nach Bundesland und Entdeckungsstatus
 - Sichtungen mit optionalem Fundort, Datum und Notiz erfassen

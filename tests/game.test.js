@@ -7,6 +7,7 @@ import {
   getCollectionProgress,
   getEntryPrefix,
   getMilestone,
+  getPlayerProfile,
   getStats,
   isKnownPrefix,
   isValidPrefix,
@@ -47,6 +48,8 @@ test('Kürzel werden den Herkunftsorten zugeordnet', () => {
   assert.equal(findLocation('BO CH 123')?.prefix, 'BO');
   assert.equal(findLocation('HH 123')?.state, 'Hamburg');
   assert.equal(findLocation('Y 123')?.state, 'Bundesweit');
+  assert.equal(findLocation('GM')?.city, 'Oberbergischer Kreis');
+  assert.equal(findLocation('GÖ')?.origin, 'Göttingen');
   assert.equal(findLocation('NOT-A-PLATE'), null);
 });
 
@@ -94,6 +97,20 @@ test('Meilensteine basieren auf unterschiedlichen entdeckten Kürzeln', () => {
   assert.equal(finalLevel.current.title, 'Legende der Landstraße');
   assert.equal(finalLevel.next, null);
   assert.equal(finalLevel.progress, 100);
+});
+
+test('Spieler-Profil vergibt XP und steigert Level', () => {
+  const start = getPlayerProfile([]);
+  assert.equal(start.level, 1);
+  assert.equal(start.xp, 0);
+  assert.equal(start.progress, 0);
+
+  const entries = Array.from({ length: 5 }, (_, index) => ({ prefix: plateLocations[index].prefix }));
+  const player = getPlayerProfile(entries);
+  assert.equal(player.xp, 550);
+  assert.equal(player.level, 2);
+  assert.equal(player.xpIntoLevel, 50);
+  assert.equal(player.progress, 10);
 });
 
 test('Sammlungsfortschritt zeigt entdeckte und vollständige Kürzel', () => {

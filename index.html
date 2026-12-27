@@ -3,139 +3,148 @@
   <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Sammle deutsche Kfz-Kürzel im digitalen Atlas, entdecke Herkunftsorte und schalte Level sowie Errungenschaften frei.">
-    <title>Kfz-Kennzeichenspiel – Kürzel sammeln</title>
+    <meta name="description" content="Kürzel Quest: Jage deutsche Kfz-Kürzel, sammle XP und vervollständige deinen digitalen Atlas.">
+    <title>Kürzel Quest – Jage. Sammle. Level up.</title>
     <link rel="stylesheet" href="./styles.css">
     <script type="module" src="./src/app.js"></script>
   </head>
   <body>
-    <header class="site-header">
-      <a class="brand" href="#top" aria-label="Kfz-Kennzeichenspiel – zum Seitenanfang">
+    <header class="game-header">
+      <a class="brand" href="#top" aria-label="Kürzel Quest – zum Seitenanfang">
         <span class="brand__mark" aria-hidden="true">K</span>
-        <span>Kfz-Kennzeichenspiel</span>
+        <span>Kürzel <strong>Quest</strong></span>
       </a>
       <nav class="main-nav" aria-label="Hauptnavigation">
-        <a href="#sichten">Sichtung</a>
-        <a href="#sammlung">Sammlung</a>
-        <a href="#errungenschaften">Level</a>
-        <a href="#wissen">Kürzel-Atlas</a>
+        <a href="#mission">Mission</a>
+        <a href="#sichten">Jagen</a>
+        <a href="#wissen">Atlas</a>
+        <a href="#quests">Quests</a>
       </nav>
+      <span class="player-badge"><span aria-hidden="true">●</span> 1 PLAYER</span>
     </header>
 
-    <main id="top">
-      <section class="hero">
-        <div class="hero__content">
-          <p class="eyebrow">Das digitale Kürzel-Sammelspiel</p>
-          <h1>Sammle alle Kürzel.<br><span>Entdecke Deutschland.</span></h1>
-          <p class="hero__lead">Gib nur das Kürzel ein, entdecke seinen Herkunftsort und vervollständige deinen persönlichen Atlas – von A bis Z und darüber hinaus.</p>
+    <main id="top" class="game-main">
+      <section id="mission" class="game-hero">
+        <div class="hero-copy">
+          <p class="eyebrow">Deine nächste Mission</p>
+          <h1>Kürzel jagen.<br><span>Atlas vervollständigen.</span></h1>
+          <p class="hero__lead">Jedes neu entdeckte Kürzel bringt dich weiter. Sammle XP, steig auf und finde alle 791 Buchstaben-Kürzel.</p>
           <div class="hero__actions">
-            <a class="button button--primary" href="#sichten">Kürzel erfassen</a>
-            <a class="button button--secondary" href="#wissen">Atlas entdecken</a>
+            <a class="game-button game-button--primary" href="#sichten">Jetzt jagen <span aria-hidden="true">→</span></a>
+            <a class="game-button game-button--ghost" href="#wissen">Atlas öffnen</a>
           </div>
         </div>
-        <div class="hero__visual" aria-hidden="true">
-          <div class="plate-demo">
-            <span class="plate-demo__country">D</span>
-            <strong>M</strong>
+        <aside class="hud-card" aria-label="Dein Spielerstatus">
+          <div class="hud-card__top">
+            <span>PLAYER STATUS</span>
+            <strong id="hud-level">Level 1</strong>
           </div>
-          <div class="hero__sticker">791 Kürzel.<br>Ein Atlas.<br>Dein Spiel.</div>
-        </div>
+          <p class="hud-card__label">AKTUELLER RANG</p>
+          <h2 id="hud-title">Neugieriger Beobachter</h2>
+          <div class="xp-label">
+            <span>XP</span>
+            <strong id="hud-xp">0 / 500 XP</strong>
+          </div>
+          <div class="xp-track" aria-label="Fortschritt zum nächsten Level">
+            <span id="hud-xp-progress"></span>
+          </div>
+          <div class="hud-card__footer">
+            <span>◆ NEUES KÜRZEL +100 XP</span>
+            <span>◆ SICHTUNG +10 XP</span>
+          </div>
+        </aside>
       </section>
 
       <section class="stats" aria-label="Deine Spielstatistik">
         <article class="stat-card stat-card--accent">
-          <span class="stat-card__label">Dein Level</span>
+          <span class="stat-card__label">Dein Rang</span>
           <strong id="stat-level" class="stat-card__title">Neugieriger Beobachter</strong>
-          <span class="stat-card__hint">Wird mit entdeckten Kürzeln höher</span>
+          <span class="stat-card__hint">Mit neuen Kürzeln aufsteigen</span>
         </article>
         <article class="stat-card">
-          <span class="stat-card__label">Kürzel entdeckt</span>
+          <span class="stat-card__label">Kürzel gesammelt</span>
           <strong id="stat-prefixes">0 / 791</strong>
           <span class="stat-card__hint">Dein Atlas-Fortschritt</span>
         </article>
         <article class="stat-card">
           <span class="stat-card__label">Sichtungen</span>
           <strong id="stat-entries">0</strong>
-          <span class="stat-card__hint">Einträge insgesamt</span>
+          <span class="stat-card__hint">Gejagte Kürzel</span>
         </article>
         <article class="stat-card">
-          <span class="stat-card__label">Sammlung</span>
+          <span class="stat-card__label">Atlas komplett</span>
           <strong id="stat-progress">0 %</strong>
           <span class="stat-card__hint">Von allen Kürzeln entdeckt</span>
         </article>
       </section>
 
-      <section id="sichten" class="section">
+      <section id="sichten" class="section capture-section">
         <div class="section__heading">
-          <p class="eyebrow">Neu entdeckt</p>
-          <h2>Kürzel erfassen</h2>
-          <p>Nur das Kürzel eingeben – der Rest wird für dein Spiel automatisch zugeordnet.</p>
+          <p class="eyebrow">Schnellstart</p>
+          <h2>Neues Kürzel jagen</h2>
+          <p>Gib ein Kürzel ein oder lass dir ein zufälliges Ziel würfeln.</p>
         </div>
-        <div class="form-layout">
-          <form id="sighting-form" class="card form-card">
-            <div class="form-grid">
-              <div class="field field--full">
-                <label for="prefix">Kürzel</label>
-                <input id="prefix" name="prefix" type="text" list="prefix-suggestions" placeholder="z. B. M oder HH" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="3" required>
-                <datalist id="prefix-suggestions"></datalist>
-                <small id="prefix-hint" class="field-hint" aria-live="polite">Gib ein Kürzel ein, zum Beispiel M oder HH.</small>
-              </div>
-              <div class="field">
-                <label for="location">Fundort <span class="label-optional">optional</span></label>
-                <input id="location" name="location" type="text" list="location-suggestions" placeholder="z. B. München" autocomplete="off">
-                <datalist id="location-suggestions"></datalist>
-              </div>
-              <div class="field">
-                <label for="date">Datum <span class="label-optional">optional</span></label>
-                <input id="date" name="date" type="date">
-              </div>
-              <div class="field field--full">
-                <label for="note">Notiz <span class="label-optional">optional</span></label>
-                <textarea id="note" name="note" rows="3" placeholder="Was ist dir aufgefallen?"></textarea>
-              </div>
+        <form id="sighting-form" class="card capture-card">
+          <div class="capture-card__row">
+            <div class="field field--full">
+              <label for="prefix">Dein Ziel-Kürzel</label>
+              <input id="prefix" name="prefix" type="text" list="prefix-suggestions" placeholder="z. B. M oder HH" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="3" required>
+              <datalist id="prefix-suggestions"></datalist>
+              <small id="prefix-hint" class="field-hint" aria-live="polite">Gib ein Kürzel ein, zum Beispiel M oder HH.</small>
             </div>
-            <button class="button button--primary form-card__submit" type="submit">Kürzel entdecken</button>
-            <p id="form-status" class="form-status" role="status" aria-live="polite"></p>
-          </form>
-          <aside class="card how-card">
-            <p class="eyebrow">So funktioniert’s</p>
-            <h3>Dein Atlas in drei Schritten</h3>
-            <ol class="steps">
-              <li><span>1</span><div><strong>Kürzel eingeben</strong><p>Zum Beispiel M, HH oder B – ganz ohne Nummernschild.</p></div></li>
-              <li><span>2</span><div><strong>Ort entdecken</strong><p>Der Atlas zeigt dir Stadt oder Kreis und das Bundesland.</p></div></li>
-              <li><span>3</span><div><strong>Sammlung vervollständigen</strong><p>Level und Errungenschaften motivieren zum Weiterso.</p></div></li>
-            </ol>
-            <div class="tip"><strong>Spielziel</strong><p>Entdecke alle 791 Buchstaben-Kürzel, auch historische und auslaufende.</p></div>
-          </aside>
-        </div>
+            <button class="game-button game-button--primary capture-card__submit" type="submit">Jagen! <span aria-hidden="true">→</span></button>
+          </div>
+          <div class="capture-card__secondary">
+            <button class="game-button game-button--ghost" id="random-prefix" type="button"><span aria-hidden="true">↻</span> Zufallsziel würfeln</button>
+            <details class="optional-details">
+              <summary>Optionale Details</summary>
+              <div class="form-grid">
+                <div class="field">
+                  <label for="location">Fundort</label>
+                  <input id="location" name="location" type="text" list="location-suggestions" placeholder="z. B. München" autocomplete="off">
+                  <datalist id="location-suggestions"></datalist>
+                </div>
+                <div class="field">
+                  <label for="date">Datum</label>
+                  <input id="date" name="date" type="date">
+                </div>
+                <div class="field field--full">
+                  <label for="note">Notiz</label>
+                  <textarea id="note" name="note" rows="3" placeholder="Was ist dir aufgefallen?"></textarea>
+                </div>
+              </div>
+            </details>
+          </div>
+          <p id="form-status" class="form-status" role="status" aria-live="polite"></p>
+        </form>
       </section>
 
       <section id="sammlung" class="section section--muted">
         <div class="section__heading section__heading--row">
           <div>
-            <p class="eyebrow">Dein Album</p>
-            <h2>Deine Sammlung</h2>
+            <p class="eyebrow">Dein Inventar</p>
+            <h2>Gejagte Kürzel</h2>
             <p id="collection-count">0 Sichtungen</p>
           </div>
-          <a class="text-link" href="#sichten">+ Neue Sichtung</a>
+          <a class="text-link" href="#sichten">+ Neues Ziel</a>
         </div>
         <div id="collection-list" class="collection-grid"></div>
       </section>
 
-      <section id="errungenschaften" class="section">
+      <section id="quests" class="section">
         <div class="section__heading">
-          <p class="eyebrow">Dranbleiben lohnt sich</p>
-          <h2>Level &amp; Errungenschaften</h2>
-          <p>Jedes neu entdeckte Kürzel bringt dich deinem nächsten Level näher.</p>
+          <p class="eyebrow">Quest-Log</p>
+          <h2>Deine Quests</h2>
+          <p>Jede neue Entdeckung füllt deine Quest-Leiste und bringt dich deinem nächsten Level näher.</p>
         </div>
         <article class="milestone-card">
           <div class="milestone-card__heading">
-            <span class="milestone-card__label">Aktuelles Level</span>
+            <span class="milestone-card__label">AKTUELLE QUEST</span>
             <h3 id="milestone-title">Neugieriger Beobachter</h3>
             <p id="milestone-description">Du hast den ersten Schritt gemacht. Entdecke dein erstes Kürzel.</p>
           </div>
           <div class="milestone-card__progress">
-            <div class="progress-track progress-track--large" aria-label="Fortschritt zum nächsten Meilenstein">
+            <div class="progress-track progress-track--large" aria-label="Fortschritt zur nächsten Quest">
               <span id="milestone-progress" style="width: 0%"></span>
             </div>
             <p id="milestone-progress-text">0 von 5 Kürzeln für „Kennzeichen-Sammler“</p>
@@ -148,8 +157,8 @@
         <div class="section__heading section__heading--row">
           <div>
             <p class="eyebrow">Dein Sammelatlas</p>
-            <h2>Alle Kürzel &amp; ihre Herkunft</h2>
-            <p>Durchsuche den vollständigen Atlas und sieh auf einen Blick, was schon entdeckt ist.</p>
+            <h2>Kürzel-Karte</h2>
+            <p>Entdeckte Kürzel leuchten grün. Offene Ziele warten auf dich.</p>
           </div>
         </div>
         <div class="atlas-filters">
@@ -176,8 +185,9 @@
     </main>
 
     <footer class="site-footer">
-      <p><strong>Kfz-Kennzeichenspiel</strong> · Unterwegs entdecken, zu Hause sammeln.</p>
+      <p><strong>Kürzel Quest</strong> · Jage. Sammle. Level up.</p>
       <p>Deine Einträge bleiben lokal in diesem Browser gespeichert. Datenbasis: <a href="https://github.com/Nyar-cloud/KennzeichenDex-Data" target="_blank" rel="noreferrer">KennzeichenDex</a> / Wikipedia, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noreferrer">CC BY-SA 4.0</a>.</p>
     </footer>
+    <div id="reward-toast" class="reward-toast" role="status" aria-live="polite" hidden></div>
   </body>
 </html>
