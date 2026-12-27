@@ -6,6 +6,6 @@
   "description": "Sammle Kfz-Kennzeichen, entdecke Herkunftsorte und schalte Errungenschaften frei.",
   "scripts": {
     "test": "node --test",
-    "check": "node --check src/game.js && node --check src/app.js"
+    "check": "node --check src/locations.js && node --check src/game.js && node --check src/app.js"
   }
 }
