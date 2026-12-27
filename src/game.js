@@ -200,6 +200,21 @@ export function getStats(entries = []) {
   };
 }
 
+export function getPlayerProfile(entries = []) {
+  const stats = getStats(entries);
+  const xp = stats.prefixes * 100 + stats.entries * 10;
+  const level = Math.floor(xp / 500) + 1;
+  const levelStart = (level - 1) * 500;
+  const xpIntoLevel = xp - levelStart;
+  return {
+    xp,
+    level,
+    xpIntoLevel,
+    xpForNextLevel: 500,
+    progress: Math.min(100, Math.round((xpIntoLevel / 500) * 100))
+  };
+}
+
 export function getCollectionProgress(entries = []) {
   const collected = getCollectedPrefixes(entries).size;
   const total = plateLocations.length;

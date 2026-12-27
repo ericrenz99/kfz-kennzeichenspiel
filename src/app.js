@@ -5,6 +5,7 @@ import {
   getCollectionProgress,
   getEntryPrefix,
   getMilestone,
+  getPlayerProfile,
   getStats,
   isKnownPrefix,
   isValidPrefix,
@@ -46,12 +47,19 @@ const statEntries = document.querySelector('#stat-entries');
 const statPrefixes = document.querySelector('#stat-prefixes');
 const statProgress = document.querySelector('#stat-progress');
 const statLevel = document.querySelector('#stat-level');
+const hudLevel = document.querySelector('#hud-level');
+const hudXp = document.querySelector('#hud-xp');
+const hudXpProgress = document.querySelector('#hud-xp-progress');
+const hudTitle = document.querySelector('#hud-title');
+const rewardToast = document.querySelector('#reward-toast');
+const randomPrefixButton = document.querySelector('#random-prefix');
 const milestoneTitle = document.querySelector('#milestone-title');
 const milestoneDescription = document.querySelector('#milestone-description');
 const milestoneProgress = document.querySelector('#milestone-progress');
 const milestoneProgressText = document.querySelector('#milestone-progress-text');
 
 let entries = loadEntries();
+let rewardTimeout;
 
 function createId() {
   return globalThis.crypto?.randomUUID?.() ?? `${Date.now()}-${Math.random().toString(16).slice(2)}`;
@@ -119,6 +127,28 @@ function formatDate(value) {
   const date = new Date(`${value}T12:00:00`);
   if (Number.isNaN(date.getTime())) return value;
   return dateFormatter.format(date);
+}
+
+function showReward(message) {
+  rewardToast.textContent = message;
+  rewardToast.hidden = false;
+  rewardToast.classList.remove('is-visible');
+  void rewardToast.offsetWidth;
+  rewardToast.classList.add('is-visible');
+  clearTimeout(rewardTimeout);
+  rewardTimeout = setTimeout(() => {
+    rewardToast.classList.remove('is-visible');
+    rewardToast.hidden = true;
+  }, 3500);
+}
+
+function renderGameHud() {
+  const player = getPlayerProfile(entries);
+  const milestone = getMilestone(entries);
+  hudLevel.textContent = `Level ${player.level}`;
+  hudTitle.textContent = milestone.current.title;
+  hudXp.textContent = `${player.xpIntoLevel} / ${player.xpForNextLevel} XP`;
+  hudXpProgress.style.width = `${player.progress}%`;
 }
 
 function renderStats() {
@@ -272,6 +302,7 @@ function updatePrefixHint() {
 }
 
 function render() {
+  renderGameHud();
   renderStats();
   renderCollection();
   renderAchievements();
@@ -293,6 +324,8 @@ form.addEventListener('submit', (event) => {
   }
 
   const previousEntries = entries;
+  const previousProfile = getPlayerProfile(entries);
+  const isNewDiscovery = !getCollectedPrefixes(entries).has(prefix);
   entries = [{
     id: createId(),
     prefix,
@@ -314,9 +347,29 @@ form.addEventListener('submit', (event) => {
   updatePrefixHint();
   showStatus(`${prefix} wurde zu deiner Sammlung hinzugefügt.`, 'success');
   render();
+  const player = getPlayerProfile(entries);
+  const xpGain = player.xp - previousProfile.xp;
+  const message = player.level > previousProfile.level
+    ? `Level ${player.level} erreicht! +${xpGain} XP`
+    : isNewDiscovery
+      ? `+${xpGain} XP · ${prefix} entdeckt!`
+      : `+${xpGain} XP · Sichtung gespeichert!`;
+  showReward(message);
 });
 
 prefixInput.addEventListener('input', updatePrefixHint);
+
+randomPrefixButton.addEventListener('click', () => {
+  const discovered = getCollectedPrefixes(entries);
+  const openLocations = plateLocations.filter((location) => !discovered.has(location.prefix));
+  const pool = openLocations.length > 0 ? openLocations : plateLocations;
+  const target = pool[Math.floor(Math.random() * pool.length)];
+  prefixInput.value = target.prefix;
+  locationInput.value = target.city;
+  updatePrefixHint();
+  showStatus(`Zufallsziel: ${target.prefix} · ${target.city}`, '');
+  prefixInput.focus();
+});
 
 collectionList.addEventListener('click', (event) => {
   const button = event.target.closest('[data-delete-id]');
